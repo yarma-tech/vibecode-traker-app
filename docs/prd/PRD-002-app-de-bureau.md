@@ -1,10 +1,10 @@
 ---
 id: PRD-002
 titre: App de bureau
-statut: draft
-valide_le:
+statut: livré
+valide_le: 2026-08-30
 date: 2026-08-19
-maj: 2026-08-20
+maj: 2026-08-30
 repo: vibecode-traker-app
 ---
 
@@ -316,10 +316,10 @@ Le dossier de l'application de bureau est `bureau/`. Ce nom est arrêté : c'est
 
 ## Hors scope global
 
-> **À ratifier par le PM avant le passage de ce PRD en « validé ».** Le retrait de la publication du binaire en ligne de commande pour Linux (point suivant, FR-079) est une décision prise **par ce PRD**, pas par le PM : son brief la listait parmi les points ouverts. Tant qu'il ne l'a pas ratifiée explicitement, ce retrait de portée reste une proposition, et ce PRD ne peut pas passer en « validé ». Refus du PM : FR-079 redevient la publication des deux cibles, et le hors-scope perd son deuxième point - rien d'autre ne bouge dans ce document.
+> **Ratifié par le PM le 2026-08-30.** Le retrait de la publication du binaire en ligne de commande pour Linux (point suivant, FR-079) est accepté. Ce PRD passe en « livré ».
 
 - Windows et Linux : l'application de bureau vise macOS.
-- **Le binaire en ligne de commande pour Linux cesse d'être publié. C'est un retrait de portée assumé, et il doit être lu comme tel** - sous réserve de la ratification demandée ci-dessus. Le produit devient une application macOS ; plus rien n'appelle le chemin d'appairage par code, ni à l'écran ni en coulisses (FR-082). Un poste Linux neuf n'aurait donc plus aucune manière de se relier, et publier un binaire dont l'entrée est fermée reviendrait à publier une impasse. Les postes Linux déjà reliés gardent leur jeton et continuent d'être acceptés (FR-026), mais aucun poste Linux neuf ne peut plus l'être. Le binaire survit sur macOS, comme compagnon de l'application : il ne s'appaire plus seul, il lit la configuration et le jeton que l'application a écrits.
+- **Le binaire en ligne de commande pour Linux cesse d'être publié. C'est un retrait de portée assumé, et il doit être lu comme tel.** Le produit devient une application macOS ; plus rien n'appelle le chemin d'appairage par code, ni à l'écran ni en coulisses (FR-082). Un poste Linux neuf n'aurait donc plus aucune manière de se relier, et publier un binaire dont l'entrée est fermée reviendrait à publier une impasse. Les postes Linux déjà reliés gardent leur jeton et continuent d'être acceptés (FR-026), mais aucun poste Linux neuf ne peut plus l'être. Le binaire survit sur macOS, comme compagnon de l'application : il ne s'appaire plus seul, il lit la configuration et le jeton que l'application a écrits.
 - La signature et la notarisation Apple. L'avertissement du premier lancement d'une application non signée est assumé pour ce chantier.
 - Une base de données locale embarquée dans l'application : deux sources de vérité, chaque règle écrite deux fois, catalogue indisponible dès que le Mac s'éteint.
 - Le démarrage automatique du lecteur à l'ouverture de session, et tout suivi pendant que l'application est fermée.
@@ -464,7 +464,7 @@ Faits vérifiés dans le code, dont deux corrigent le brief de décisions :
 - **Le fichier de configuration reste le support de stockage** des dossiers surveillés, conformément à la décision D4 : ce qui change, c'est qu'il cesse d'être un point de passage pour l'utilisateur.
 - **L'écran de connexion demande son retour d'autorisation sur l'origine de la page elle-même.** C'est ce fait qui rend le port du service d'interface structurant : l'origine de la fenêtre devient l'URL de retour, et cette URL doit figurer dans la liste blanche du projet Supabase. Un port tiré au hasard au démarrage la rendrait invalide à chaque lancement, et ferait repartir la fenêtre d'une origine différente à chaque lancement. D'où FR-070 et le port arrêté à `51789`.
 - **L'adresse de la base est un champ obligatoire de la configuration de ligne de commande**, et il pointe aujourd'hui sur la pile locale du poste. Une reprise naïve de cette configuration ferait donc parler l'application publiée à une base de développement : d'où FR-073, qui exclut ce champ de la migration et fixe l'adresse à la compilation.
-- **La chaîne de publication compile aujourd'hui deux cibles** : macOS Apple Silicon et Linux x86_64, pas de cible macOS Intel. L'application de bureau se range sur la seule cible macOS existante, et l'archive du binaire en ligne de commande pour macOS reste publiée à côté d'elle. La cible Linux, elle, sort de la publication (FR-079) : c'est le retrait de portée que le PM doit lire **et ratifier**, et il est écrit noir sur blanc en tête de « Hors scope global ».
+- **La chaîne de publication compile aujourd'hui deux cibles** : macOS Apple Silicon et Linux x86_64, pas de cible macOS Intel. L'application de bureau se range sur la seule cible macOS existante, et l'archive du binaire en ligne de commande pour macOS reste publiée à côté d'elle. La cible Linux, elle, sort de la publication (FR-079) : retrait de portée ratifié le 2026-08-30, écrit en tête de « Hors scope global ».
 - **Le sort du binaire en ligne de commande est tranché**, et ne figure plus parmi les points ouverts : il survit sur macOS comme compagnon de l'application. Il ne relie plus une machine par lui-même (FR-082) ; il lit la configuration et le jeton que l'application a écrits sur le poste, et pose le même verrou qu'elle (FR-081). Sa formule Homebrew continue de le servir sur macOS et perd son volet Linux, dont l'archive n'est plus publiée : c'est pourquoi `Formula/` figure dans les zones touchées.
 - **La cartographie a lieu dès le démarrage du lecteur, avant sa première boucle**, puis toutes les cinq minutes - et non au premier intervalle seulement, contrairement à ce que ce PRD affirmait auparavant. Surtout, l'heure de la dernière cartographie est écrite en base avec chaque dépôt : elle survit à la fermeture de l'application, et se lit depuis un autre appareil. L'écran Réglages la lit donc là (FR-059), et ne dit « jamais cartographié » que sur un poste où aucune cartographie n'a jamais abouti (FR-074) - jamais parce qu'un nouveau lancement vient de commencer.
 - **Une page de connexion locale non suivie par git** existe sur le poste pour ouvrir une session contre la pile Supabase locale. C'est un outil de développement, hors du parcours décrit ici ; elle ne doit ni être distribuée, ni servir de modèle au parcours de connexion.
@@ -475,4 +475,4 @@ Points ouverts hérités du brief de décisions, tous marqués À CLARIFIER dans
 - **Signature Apple** : hors scope de ce chantier, à trancher avant toute distribution plus large qu'un poste.
 - **Profondeur d'exploration d'un dossier surveillé**, et sort des dépôts d'un dossier qu'on cesse de surveiller : voir les deux À CLARIFIER de F7.
 - **Véhicule du retour d'autorisation** si l'origine locale fixe est infirmée à l'essai : voir l'À CLARIFIER de F3.
-- **Retrait de la publication du binaire pour Linux** : le brief le rangeait parmi les points ouverts, ce PRD le tranche par FR-079. La décision attend donc la ratification explicite du PM avant le passage en « validé » : voir la note en tête de « Hors scope global ».
+- **Retrait de la publication du binaire pour Linux** : le brief le rangeait parmi les points ouverts, ce PRD le tranche par FR-079. Ratifié par le PM le 2026-08-30, au passage en « livré ».
